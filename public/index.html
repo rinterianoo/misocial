@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Red Social - Proyecto UMG</title>
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>MiSocial</h1>
+            <p>Proyecto de Desarrollo Web - Universidad Mariano Gálvez</p>
+        </header>
+
+        <!-- Sección de Login/Registro -->
+        <div id="auth-section" class="section">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button id="login-tab" class="tab-btn active" onclick="showLogin()">Iniciar Sesión</button>
+                    <button id="register-tab" class="tab-btn" onclick="showRegister()">Registrarse</button>
+                </div>
+
+                <!-- Formulario de Login -->
+                <div id="login-form-container" class="form-container active">
+                    <form id="login-form">
+                        <div class="input-group">
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" name="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="login-password">Contraseña:</label>
+                            <input type="password" id="login-password" name="password" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Entrar</button>
+                    </form>
+                </div>
+
+                <!-- Formulario de Registro -->
+                <div id="register-form-container" class="form-container">
+                    <form id="register-form">
+                        <div class="input-group">
+                            <label for="register-name">Nombre Completo:</label>
+                            <input type="text" id="register-name" name="name" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="register-nick">Nombre de Usuario:</label>
+                            <input type="text" id="register-nick" name="nick" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="register-email">Email:</label>
+                            <input type="email" id="register-email" name="email" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="register-password">Contraseña:</label>
+                            <input type="password" id="register-password" name="password" required>
+                        </div>
+                        <div class="input-group">
+                            <label for="register-bio">Biografía (opcional):</label>
+                            <textarea id="register-bio" name="bio" rows="3" placeholder="Cuéntanos un poco sobre ti..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-primary">Crear Cuenta</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección Principal (Feed) -->
+        <div id="main-section" class="section oculto">
+            <!-- Barra de navegación superior -->
+            <nav class="top-nav">
+                <div class="nav-left">
+                    <h2>Feed Principal</h2>
+                </div>
+                <div class="nav-right">
+                    <span id="user-welcome">Bienvenido, <span id="user-name"></span></span>
+                    <button id="logout-btn" class="btn-secondary">Cerrar Sesión</button>
+                </div>
+            </nav>
+
+            <!-- Área de crear nueva publicación -->
+            <div class="create-post-section">
+                <h3>¿Qué está pasando?</h3>
+                <form id="post-form" enctype="multipart/form-data">
+                    <div class="post-input-group">
+                        <textarea id="post-text" placeholder="Escribe tu publicación aquí..." required></textarea>
+                        <div class="post-options">
+                            <label for="post-image" class="file-label">
+                                📷 Agregar Foto
+                                <input type="file" id="post-image" accept="image/*" style="display: none;">
+                            </label>
+                            <div id="image-preview" class="image-preview" style="display: none;">
+                                <img id="preview-img" src="" alt="Vista previa">
+                                <button type="button" id="remove-image" class="remove-btn">✕</button>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary">Publicar</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Feed de publicaciones -->
+            <div class="feed-section">
+                <h3>Publicaciones Recientes</h3>
+                <div id="posts-container">
+                    <!-- Las publicaciones se cargarán aquí dinámicamente -->
+                </div>
+            </div>
+
+            <!-- Sidebar para buscar usuarios -->
+            <div class="sidebar">
+                <div class="search-section">
+                    <h3>Buscar Usuarios</h3>
+                    <div class="search-container">
+                        <input type="text" id="search-input" placeholder="Buscar por nombre de usuario...">
+                        <button id="search-btn" class="btn-primary">Buscar</button>
+                    </div>
+                    <div id="search-results" class="search-results">
+                        <!-- Los resultados de búsqueda aparecerán aquí -->
+                    </div>
+                </div>
+
+                <!-- Estadísticas del usuario -->
+                <div class="user-stats">
+                    <h3>Mi Perfil</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number" id="my-posts-count">0</span>
+                            <span class="stat-label">Publicaciones</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="my-following-count">0</span>
+                            <span class="stat-label">Siguiendo</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="my-followers-count">0</span>
+                            <span class="stat-label">Seguidores</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notificaciones -->
+        <div id="notification" class="notification oculto">
+            <span id="notification-text"></span>
+            <button id="close-notification" class="close-btn">✕</button>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
